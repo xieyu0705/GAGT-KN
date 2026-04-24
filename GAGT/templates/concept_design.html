@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept Design Generation - Human-Machine Co-creation Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Human-Machine Co-creation Platform</h1>
+            <h2>Concept Design Generation</h2>
+        </header>
+
+        <div class="workflow-diagram">
+            <div class="workflow-step completed">
+                <div class="step-number">1</div>
+                <div class="step-title">Requirements Analysis</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">2</div>
+                <div class="step-title">AHP Setup</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">3</div>
+                <div class="step-title">Expert Evaluation</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step active">
+                <div class="step-number">4</div>
+                <div class="step-title">Concept Design</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+                <div class="step-number">5</div>
+                <div class="step-title">Evaluation</div>
+            </div>
+        </div>
+
+        <main>
+            <div class="concept-design">
+                <h3>AI-Generated Design Concepts</h3>
+                <p>Generate design concepts using Midjourney based on the calculated weights and requirements</p>
+
+                <div class="prompt-section">
+                    <h4>Generated Prompt for Midjourney</h4>
+                    <div class="prompt-box">
+                        <p id="prompt-text">{{ prompt }}</p>
+                        <button id="copy-prompt" class="btn-small"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <p class="prompt-help">Copy this prompt to use with Midjourney or modify it as needed.</p>
+                </div>
+
+                <div class="external-integration">
+                    <h4>Integration Options</h4>
+                    <div class="integration-options">
+                        <div class="option">
+                            <h5><i class="fas fa-paper-plane"></i> Direct Midjourney API</h5>
+                            <p>Use your Midjourney API for direct integration</p>
+                            <div class="form-group">
+                                <label for="midjourney-api-key">Midjourney API Key:</label>
+                                <input type="password" id="midjourney-api-key" placeholder="Enter your Midjourney API key">
+                            </div>
+                            <button id="generate-direct" class="btn">Generate Concepts</button>
+                        </div>
+
+                        <div class="option">
+                            <h5><i class="fas fa-upload"></i> Upload Generated Images</h5>
+                            <p>Upload images you generated using Midjourney</p>
+                            <div class="upload-area" id="image-upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drag & drop images here or</p>
+                                <input type="file" id="image-upload" accept="image/*" multiple>
+                                <button id="browse-files" class="btn-small">Browse Files</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="design-concepts">
+                    <h4>Design Concept Previews</h4>
+                    <p>Placeholder area for generated or uploaded design concepts</p>
+
+                    <div class="concept-gallery">
+                        <div class="concept-placeholder">
+                            <div class="placeholder-box">
+                                <i class="fas fa-image"></i>
+                                <p>Design Concept 1</p>
+                            </div>
+                        </div>
+                        <div class="concept-placeholder">
+                            <div class="placeholder-box">
+                                <i class="fas fa-image"></i>
+                                <p>Design Concept 2</p>
+                            </div>
+                        </div>
+                        <div class="concept-placeholder">
+                            <div class="placeholder-box">
+                                <i class="fas fa-image"></i>
+                                <p>Design Concept 3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="button" id="proceed-to-evaluation" class="btn primary" disabled>Proceed to Evaluation</button>
+                    <p class="action-info">Upload or generate at least one design concept to proceed</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Human-Machine Co-creation Platform</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/concept-design.js') }}"></script>
+</body>
+</html>

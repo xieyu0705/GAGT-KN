@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Evaluation - Human-Machine Co-creation Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Human-Machine Co-creation Platform</h1>
+            <h2>Expert Evaluation</h2>
+        </header>
+
+        <div class="workflow-diagram">
+            <div class="workflow-step completed">
+                <div class="step-number">1</div>
+                <div class="step-title">Requirements Analysis</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">2</div>
+                <div class="step-title">AHP Setup</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step active">
+                <div class="step-number">3</div>
+                <div class="step-title">Expert Evaluation</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+                <div class="step-number">4</div>
+                <div class="step-title">Concept Design</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+                <div class="step-number">5</div>
+                <div class="step-title">Evaluation</div>
+            </div>
+        </div>
+
+        <main>
+            <div class="expert-evaluation">
+                <h3>Pairwise Comparison Matrices</h3>
+                <p>Enter values to compare the importance of each element (1-9 scale or fractions like 1/2, 1/3, etc.)</p>
+                <p class="scale-info"><i class="fas fa-info-circle"></i> Scale: 1=equal importance, 3=moderate importance, 5=strong importance, 7=very strong importance, 9=extreme importance</p>
+
+                <div class="evaluation-section">
+                    <h4>Standards Level Comparison</h4>
+                    <div class="matrix-table">
+                        <table id="standards-matrix">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    {% for standard in structure.standards %}
+                                    <th>{{ standard }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row_standard in structure.standards %}
+                                <tr>
+                                    <th>{{ row_standard }}</th>
+                                    {% for col_standard in structure.standards %}
+                                    <td>
+                                        {% if row_standard == col_standard %}
+                                        <input type="text" value="1" disabled>
+                                        {% else %}
+                                        <input type="text" name="standard_{{ row_standard }}_{{ col_standard }}"
+                                               value="{{ standard_matrix[row_standard][col_standard] }}"
+                                               class="matrix-input">
+                                        {% endif %}
+                                    </td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                {% for standard in structure.standards %}
+                <div class="evaluation-section">
+                    <h4>{{ standard }} - Indicators Comparison</h4>
+                    <div class="matrix-table">
+                        <table id="indicators-matrix-{{ standard }}">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    {% for indicator in structure.indicators[standard] %}
+                                    <th>{{ indicator }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row_indicator in structure.indicators[standard] %}
+                                <tr>
+                                    <th>{{ row_indicator }}</th>
+                                    {% for col_indicator in structure.indicators[standard] %}
+                                    <td>
+                                        {% if row_indicator == col_indicator %}
+                                        <input type="text" value="1" disabled>
+                                        {% else %}
+                                        <input type="text" name="indicator_{{ standard }}_{{ row_indicator }}_{{ col_indicator }}"
+                                               value="{{ indicator_matrices[standard][row_indicator][col_indicator] }}"
+                                               class="matrix-input">
+                                        {% endif %}
+                                    </td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <div class="matrix-tips">
+                    <h4>Tips for Matrix Filling</h4>
+                    <ul>
+                        <li>If element A is 3 times more important than element B, then element B is 1/3 as important as element A</li>
+                        <li>Matching cells will be automatically updated with the reciprocal value</li>
+                        <li>Consistency of your evaluations will be checked during weight calculation</li>
+                    </ul>
+                </div>
+
+                <div class="actions">
+                    <button type="button" id="save-evaluation" class="btn">Save Evaluation</button>
+                    <button type="button" id="calculate-weights" class="btn primary">Calculate Weights</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Human-Machine Co-creation Platform</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/expert-evaluation.js') }}"></script>
+</body>
+</html>

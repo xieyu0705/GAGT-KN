@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHP Structure Setup - Human-Machine Co-creation Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Human-Machine Co-creation Platform</h1>
+            <h2>AHP Three-Tier Architecture Setup</h2>
+        </header>
+
+        <div class="workflow-diagram">
+            <div class="workflow-step completed">
+                <div class="step-number">1</div>
+                <div class="step-title">Requirements Analysis</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step active">
+                <div class="step-number">2</div>
+                <div class="step-title">AHP Setup</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+                <div class="step-number">3</div>
+                <div class="step-title">Expert Evaluation</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+                <div class="step-number">4</div>
+                <div class="step-title">Concept Design</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+                <div class="step-number">5</div>
+                <div class="step-title">Evaluation</div>
+            </div>
+        </div>
+
+        <main>
+            <div class="ahp-structure">
+                <h3>AHP Three-Tier Architecture</h3>
+                <p>Configure the hierarchy structure for the Analytic Hierarchy Process (AHP)</p>
+
+                <div class="ahp-level">
+                    <h4>Target Level</h4>
+                    <div class="form-group">
+                        <input type="text" id="target-level" value="{{ structure.target }}" placeholder="Target (e.g., Community Medical Vehicle Design)">
+                    </div>
+                </div>
+
+                <div class="ahp-level">
+                    <h4>Standards Level</h4>
+                    <p>These are the main evaluation criteria</p>
+                    <div id="standards-container">
+                        {% for standard in structure.standards %}
+                        <div class="standard-item">
+                            <input type="text" value="{{ standard }}" placeholder="Standard">
+                            <button type="button" class="remove-btn"><i class="fas fa-times"></i></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" id="add-standard" class="btn-small"><i class="fas fa-plus"></i> Add Standard</button>
+                </div>
+
+                <div class="ahp-level">
+                    <h4>Indicators Level</h4>
+                    <p>These are specific evaluation metrics for each standard</p>
+
+                    <div id="indicators-container">
+                        {% for standard in structure.standards %}
+                        <div class="indicator-group" data-standard="{{ standard }}">
+                            <h5>{{ standard }} Indicators</h5>
+                            <div class="indicators-list">
+                                {% for indicator in structure.indicators[standard] %}
+                                <div class="indicator-item">
+                                    <input type="text" value="{{ indicator }}" placeholder="Indicator">
+                                    <button type="button" class="remove-btn"><i class="fas fa-times"></i></button>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <button type="button" class="add-indicator btn-small"><i class="fas fa-plus"></i> Add Indicator</button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="button" id="save-structure" class="btn">Save Structure</button>
+                    <button type="button" id="proceed-to-evaluation" class="btn primary">Proceed to Expert Evaluation</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Human-Machine Co-creation Platform</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/ahp-setup.js') }}"></script>
+</body>
+</html>

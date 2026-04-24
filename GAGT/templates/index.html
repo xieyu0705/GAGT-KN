@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human-Machine Co-creation Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Human-Machine Co-creation Platform</h1>
+            <h2>Based on AGI-AHP-GRA-TOPSIS Design Generation and Evaluation</h2>
+        </header>
+
+        <div class="workflow-diagram">
+            <div class="workflow-step active">
+                <div class="step-number">1</div>
+                <div class="step-title">Requirements Analysis</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+                <div class="step-number">2</div>
+                <div class="step-title">Concept Design</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+                <div class="step-number">3</div>
+                <div class="step-title">Program Evaluation</div>
+            </div>
+        </div>
+
+        <main>
+            <h3>Requirements Analysis Input Method</h3>
+            <p>Choose a method to input design requirements for the first stage of the process.</p>
+
+            <div class="input-methods">
+                <div class="input-method">
+                    <h4><i class="fas fa-file-upload"></i> File Upload</h4>
+                    <p>Upload a document with design requirements</p>
+                    <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data">
+                        <input type="file" name="file" id="file-input" accept=".txt,.pdf,.doc,.docx">
+                        <button type="submit" class="btn">Upload & Proceed</button>
+                    </form>
+                </div>
+
+                <div class="input-method">
+                    <h4><i class="fas fa-robot"></i> DeepSeek API</h4>
+                    <p>Use DeepSeek API to analyze requirements</p>
+                    <form action="{{ url_for('deepseek_api') }}" method="post">
+                        <div class="form-group">
+                            <label for="api-key">API Key (optional):</label>
+                            <input type="text" id="api-key" name="api_key" placeholder="Enter your DeepSeek API key">
+                        </div>
+                        <div class="form-group">
+                            <label for="prompt">Prompt:</label>
+                            <textarea id="prompt" name="prompt" rows="4" placeholder="Enter your requirement analysis prompt...">Analyze the following description for a community medical vehicle design to extract key requirements and emotional descriptors: Mobile medical unit for community service, focusing on preventive care, basic diagnostics, and health education in urban areas.</textarea>
+                        </div>
+                        <button type="submit" class="btn">Analyze & Proceed</button>
+                    </form>
+                </div>
+
+                <div class="input-method">
+                    <h4><i class="fas fa-keyboard"></i> Manual Text Input</h4>
+                    <p>Directly input design requirements</p>
+                    <form action="{{ url_for('manual_input') }}" method="post">
+                        <div class="form-group">
+                            <label for="text-input">Requirements Text:</label>
+                            <textarea id="text-input" name="text_input" rows="6" placeholder="Enter your design requirements here...">The community medical vehicle should feature modular design for different medical services, privacy protection for patients, accessibility features for all age groups, and adaptability to various environmental conditions.</textarea>
+                        </div>
+                        <button type="submit" class="btn">Submit & Proceed</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Human-Machine Co-creation Platform</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

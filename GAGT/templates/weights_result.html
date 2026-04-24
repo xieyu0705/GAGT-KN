@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight Calculation Results - Human-Machine Co-creation Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Human-Machine Co-creation Platform</h1>
+            <h2>Weight Calculation Results</h2>
+        </header>
+
+        <div class="workflow-diagram">
+            <div class="workflow-step completed">
+                <div class="step-number">1</div>
+                <div class="step-title">Requirements Analysis</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">2</div>
+                <div class="step-title">AHP Setup</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">3</div>
+                <div class="step-title">Expert Evaluation</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step active">
+                <div class="step-number">4</div>
+                <div class="step-title">Concept Design</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+                <div class="step-number">5</div>
+                <div class="step-title">Evaluation</div>
+            </div>
+        </div>
+
+        <main>
+            <div class="weights-result">
+                <h3>AHP Weight Calculation Results</h3>
+                <p>The following weights have been calculated based on your expert evaluations:</p>
+
+                <div class="result-section">
+                    <h4>Standards Level Weights</h4>
+                    <div class="weights-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Standard</th>
+                                    <th>Weight</th>
+                                    <th>Visualization</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for standard, weight in standard_weights.items() %}
+                                <tr>
+                                    <td>{{ standard }}</td>
+                                    <td>{{ weight }}</td>
+                                    <td>
+                                        <div class="weight-bar-container">
+                                            <div class="weight-bar" style="width: {{ weight }}"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                {% for standard, indicators in indicator_weights.items() %}
+                <div class="result-section">
+                    <h4>{{ standard }} - Indicators Weights</h4>
+                    <div class="weights-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Indicator</th>
+                                    <th>Weight</th>
+                                    <th>Visualization</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for indicator, weight in indicators.items() %}
+                                <tr>
+                                    <td>{{ indicator }}</td>
+                                    <td>{{ weight }}</td>
+                                    <td>
+                                        <div class="weight-bar-container">
+                                            <div class="weight-bar" style="width: {{ weight }}"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <div class="actions">
+                    <button type="button" id="go-to-concept-design" class="btn primary">Proceed to Concept Design</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Human-Machine Co-creation Platform</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/weights-result.js') }}"></script>
+</body>
+</html></title>
+</head>
+<body>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Evaluation - Human-Machine Co-creation Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Human-Machine Co-creation Platform</h1>
+            <h2>Design Concept Evaluation</h2>
+        </header>
+
+        <div class="workflow-diagram">
+            <div class="workflow-step completed">
+                <div class="step-number">1</div>
+                <div class="step-title">Requirements Analysis</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">2</div>
+                <div class="step-title">AHP Setup</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">3</div>
+                <div class="step-title">Expert Evaluation</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">4</div>
+                <div class="step-title">Concept Design</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step active">
+                <div class="step-number">5</div>
+                <div class="step-title">Evaluation</div>
+            </div>
+        </div>
+
+        <main>
+            <div class="image-evaluation">
+                <h3>Evaluate Design Concepts</h3>
+                <p>Score each design concept against all evaluation criteria to determine the optimal solution</p>
+
+                <div class="design-concepts-grid">
+                    {% for design in design_options %}
+                    <div class="design-concept">
+                        <h4>{{ design.name }}</h4>
+                        <div class="concept-image">
+                            <img src="{{ design.image_url }}" alt="{{ design.name }}">
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="evaluation-matrix">
+                    <h4>Evaluation Matrix</h4>
+                    <p>Rate each design concept on a scale of 1-10 for each indicator</p>
+
+                    <div class="eval-matrix-table">
+                        <table id="evaluation-matrix">
+                            <thead>
+                                <tr>
+                                    <th>Criteria</th>
+                                    <th>Weight</th>
+                                    {% for design in design_options %}
+                                    <th>{{ design.name }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for standard in structure.standards %}
+                                <tr class="standard-row">
+                                    <td colspan="{{ design_options|length + 2 }}">
+                                        <strong>{{ standard }}</strong> ({{ weights.standard_weights[standard] }})
+                                    </td>
+                                </tr>
+                                {% for indicator in structure.indicators[standard] %}
+                                <tr class="indicator-row">
+                                    <td>{{ indicator }}</td>
+                                    <td>{{ weights.indicator_weights[standard][indicator] }}</td>
+                                    {% for design in design_options %}
+                                    <td>
+                                        <input type="number" min="1" max="10" step="0.1" value="5.0"
+                                               name="score_{{ design.id }}_{{ standard }}_{{ indicator }}"
+                                               class="score-input">
+                                    </td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="score-reference">
+                    <h5>Scoring Reference</h5>
+                    <p>1-2: Poor | 3-4: Below Average | 5-6: Average | 7-8: Good | 9-10: Excellent</p>
+                </div>
+
+                <div class="actions">
+                    <button type="button" id="save-scores" class="btn">Save Scores</button>
+                    <button type="button" id="calculate-final" class="btn primary">Calculate Final Evaluation</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Human-Machine Co-creation Platform</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/image-evaluation.js') }}"></script>
+</body>
+</html>

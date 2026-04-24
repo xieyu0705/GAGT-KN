@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detailed Results - Human-Machine Co-creation Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/detailed-results.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Import Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <!-- Import MathJax for mathematical formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- 在其他CSS链接后添加 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chart-fix.css') }}">
+    <!-- 确保Chart.js正确加载 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Human-Machine Co-creation Platform</h1>
+            <h2>Detailed Evaluation Results</h2>
+        </header>
+
+        <div class="workflow-diagram">
+            <div class="workflow-step completed">
+                <div class="step-number">1</div>
+                <div class="step-title">Requirements Analysis</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">2</div>
+                <div class="step-title">AHP Setup</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">3</div>
+                <div class="step-title">Expert Evaluation</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">4</div>
+                <div class="step-title">Concept Design</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">5</div>
+                <div class="step-title">Evaluation</div>
+            </div>
+        </div>
+
+        <main>
+            <div class="detailed-results">
+                <div class="results-header">
+                    <div class="return-link">
+                        <a href="{{ url_for('final_evaluation') }}"><i class="fas fa-arrow-left"></i> Return to Results Summary</a>
+                    </div>
+                    <h3>Detailed AHP-GRA-TOPSIS Calculation Process</h3>
+                    <p>This page shows the step-by-step calculation process using Analytic Hierarchy Process (AHP), Grey Relational Analysis (GRA), and Technique for Order Preference by Similarity to Ideal Solution (TOPSIS).</p>
+                </div>
+
+                <!-- Design Closeness Degree Chart -->
+                <div class="closeness-chart-section">
+                    <h4>Design Closeness Degree Comparison</h4>
+                    <p>The following chart shows the closeness degree of each design to the ideal solution across different standards.</p>
+                    <div class="chart-container">
+                        <canvas id="closenessChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Original Scores Matrix -->
+                <div class="process-section">
+                    <h5>Step 1: Original Evaluation Scores</h5>
+                    <p>The table below shows the original evaluation scores for each design concept against each indicator:</p>
+
+                    <div class="calculation-table-container">
+                        <table class="calculation-table original-scores" id="originalScoresTable">
+                            <thead>
+                                <tr>
+                                    <th>Evaluation Indicators</th>
+                                    <th>Design 1</th>
+                                    <th>Design 2</th>
+                                    <th>Design 3</th>
+                                    <th>Reference Sequence</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- This will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Normalized Matrix -->
+                <div class="process-section">
+                    <h5>Step 2: Decision Matrix Normalization</h5>
+                    <p>The decision matrix is normalized to eliminate dimension effects using square sum normalization:</p>
+                    <div class="formula">
+                        <span>\[ c_{ij} = \frac{x_{ij}}{\sqrt{\sum_{i=1}^{m} x_{ij}^2}} \]</span>
+                    </div>
+
+                    <div class="calculation-table-container">
+                        <table class="calculation-table normalized-matrix" id="normalizedMatrixTable">
+                            <thead>
+                                <tr>
+                                    <th>Standard</th>
+                                    <th>Design 1</th>
+                                    <th>Design 2</th>
+                                    <th>Design 3</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- This will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Weighted Normalized Matrix -->
+                <div class="process-section">
+                    <h5>Step 3: Weighted Normalized Decision Matrix</h5>
+                    <p>The normalized matrix is weighted using weights calculated by AHP:</p>
+
+                    <div class="weights-display">
+                        <h6>Standard Weights:</h6>
+                        <div class="weights-box" id="standardWeights">
+                            <!-- This will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="calculation-table-container">
+                        <table class="calculation-table weighted-matrix" id="weightedMatrixTable">
+                            <thead>
+                                <tr>
+                                    <th>Standard</th>
+                                    <th>Design 1</th>
+                                    <th>Design 2</th>
+                                    <th>Design 3</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- This will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Grey Relational Coefficient -->
+                <div class="process-section">
+                    <h5>Step 4: Grey Relational Analysis (GRA)</h5>
+                    <p>Calculate the grey relational coefficient between each design and the reference sequence:</p>
+                    <div class="formula">
+                        <span>\[ \xi_i(k) = \frac{\Delta_{min} + \rho\Delta_{max}}{\Delta_i(k) + \rho\Delta_{max}} \]</span>
+                    </div>
+                    <p>where ρ = 0.5 is the distinguishing coefficient</p>
+
+                    <div class="calculation-table-container">
+                        <table class="calculation-table grey-relation" id="greRelationTable">
+                            <thead>
+                                <tr>
+                                    <th>Design</th>
+                                    <th>Functionality</th>
+                                    <th>Privacy</th>
+                                    <th>Human-friendly</th>
+                                    <th>Environmental Adaptability</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- This will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TOPSIS Analysis -->
+                <div class="process-section">
+                    <h5>Step 5: TOPSIS Analysis</h5>
+                    <p>Calculate the distance of each design to the positive ideal solution (PIS) and negative ideal solution (NIS):</p>
+                    <div class="formula">
+                        <span>\[ d_i^+ = \sqrt{\sum_{j=1}^n (v_{ij} - v_j^+)^2} \]</span>
+                        <span>\[ d_i^- = \sqrt{\sum_{j=1}^n (v_{ij} - v_j^-)^2} \]</span>
+                    </div>
+
+                    <div class="calculation-table-container">
+                        <table class="calculation-table topsis-distances" id="topsisDistancesTable">
+                            <thead>
+                                <tr>
+                                    <th>Design</th>
+                                    <th>Distance to PIS (d<sup>+</sup>)</th>
+                                    <th>Distance to NIS (d<sup>-</sup>)</th>
+                                    <th>Closeness (C<sub>i</sub>)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- This will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Standard Scores -->
+                <div class="process-section">
+                    <h5>Step 6: Design Scores for Each Standard</h5>
+                    <p>For each standard, calculate the comprehensive score (combining GRA and TOPSIS) for each design:</p>
+
+                    <div class="calculation-table-container">
+                        <table class="calculation-table standard-scores" id="standardScoresTable">
+                            <thead>
+                                <tr>
+                                    <th>Design</th>
+                                    <th>Functionality</th>
+                                    <th>Privacy</th>
+                                    <th>Human-friendly</th>
+                                    <th>Environmental Adaptability</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- This will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Final Evaluation Results -->
+                <div class="process-section">
+                    <h5>Step 7: Final Evaluation Results</h5>
+                    <p>Combine the scores from all standards to calculate the final results:</p>
+                    <div class="formula-large">
+                        <span>\[ F = W \times U = \begin{pmatrix} F_1 \\ F_2 \\ F_3 \end{pmatrix} \]</span>
+                    </div>
+
+                    <div class="final-results" id="finalResults">
+                        <!-- This will be populated by JavaScript -->
+                    </div>
+
+                    <div class="calculation-conclusion">
+                        <p>According to the evaluation result vector, F2>F1>F3, the ranking of designs is Design 2 > Design 1 > Design 3.</p>
+                        <p>Design 2 has the highest correlation degree with the ideal optimal design at <span id="optimumScore"></span>, indicating that its similarity to the ideal design reaches a moderate to high level. Therefore, Design 2 is the optimal choice among the three designs and is closest to the ideal design.</p>
+                        <p>However, based on the closeness degree chart, Design 2 still has deficiencies in Privacy and Environmental Adaptability aspects. These areas should be the focus for further improvements to the optimal design.</p>
+                    </div>
+                </div>
+
+                <div class="methodology-explanation">
+                    <h4>Methodology Explanation <i class="fas fa-chevron-down toggle-icon"></i></h4>
+                    <div class="methodology-details">
+                        <h5>Why combine AHP, GRA, and TOPSIS?</h5>
+                        <p>This integrated approach leverages the strengths of each method:</p>
+                        <ul>
+                            <li><strong>AHP (Analytic Hierarchy Process)</strong>: Provides a structured way to determine the weights of criteria through pairwise comparisons.</li>
+                            <li><strong>GRA (Grey Relational Analysis)</strong>: Specializes in handling incomplete information and measuring the degree of correlation between reference sequences and comparative sequences.</li>
+                            <li><strong>TOPSIS (Technique for Order Preference by Similarity to Ideal Solution)</strong>: Identifies alternatives that are closest to the ideal solution and farthest from the negative ideal solution.</li>
+                        </ul>
+
+                        <h5>Benefits of the Integrated Approach</h5>
+                        <ul>
+                            <li>More comprehensive evaluation that captures both subjective preferences and objective performance</li>
+                            <li>Better handling of uncertainty and incomplete information in the design evaluation process</li>
+                            <li>Robust ranking that considers both the similarity to ideal solutions and the correlation with reference sequences</li>
+                            <li>Systematic framework that reduces bias in the evaluation process</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a href="{{ url_for('final_evaluation') }}" class="btn"><i class="fas fa-arrow-left"></i> Back to Results</a>
+                    <button type="button" id="download-calculation" class="btn"><i class="fas fa-download"></i> Download Calculations</button>
+                </div>
+            </div>
+            <script>
+// 页面加载后直接在页面中创建图表
+document.addEventListener('DOMContentLoaded', function() {
+    // 等待一小段时间确保页面元素完全加载
+    setTimeout(function() {
+        const canvas = document.getElementById('closenessChart');
+        if (!canvas) {
+            console.error('找不到canvas元素');
+            return;
+        }
+
+        // 确保Canvas有正确的样式
+        const container = canvas.parentElement;
+        container.style.height = '400px';
+        container.style.position = 'relative';
+        container.style.width = '100%';
+
+        // 设置图表数据
+        const ctx = canvas.getContext('2d');
+
+        // 数据
+        const data = {
+            labels: ["Functionality", "Privacy", "Human-friendly", "Environmental Adaptability"],
+            datasets: [
+                {
+                    label: 'Design 1',
+                    data: [0.597, 0.260, 0.401, 0.672],
+                    borderColor: '#3498db',
+                    backgroundColor: 'transparent',
+                    tension: 0.4,
+                    pointBackgroundColor: '#3498db',
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                },
+                {
+                    label: 'Design 2',
+                    data: [0.783, 0.093, 0.680, 0.233],
+                    borderColor: '#2ecc71',
+                    backgroundColor: 'transparent',
+                    tension: 0.4,
+                    pointBackgroundColor: '#2ecc71',
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                },
+                {
+                    label: 'Design 3',
+                    data: [0.339, 1.000, 0.276, 0.290],
+                    borderColor: '#e74c3c',
+                    backgroundColor: 'transparent',
+                    tension: 0.4,
+                    pointBackgroundColor: '#e74c3c',
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                }
+            ]
+        };
+
+        try {
+            if (window.myChart) {
+                window.myChart.destroy();
+            }
+
+            window.myChart = new Chart(ctx, {
+                type: 'line',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Design Closeness Degree Comparison',
+                            font: { size: 16 }
+                        },
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                font: { size: 12 }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1.2,
+                            title: {
+                                display: true,
+                                text: 'Closeness Degree',
+                                font: { size: 14 }
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Evaluation Standards',
+                                font: { size: 14 }
+                            }
+                        }
+                    }
+                }
+            });
+            console.log('图表创建成功');
+        } catch (e) {
+            console.error('创建图表时出错:', e);
+        }
+    }, 500);  // 延迟500毫秒执行
+});
+</script>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Human-Machine Co-creation Platform</p>
+        </footer>
+    </div>
+
+    <!-- Safely pass data to JavaScript -->
+    <script>
+        // Pass results data to JavaScript
+        const resultsData = {{ results|tojson }};
+        const designOptions = {{ design_options|tojson }};
+        const standards = {{ structure.standards|tojson }};
+        const weights = {{ weights|tojson }};
+
+        // Sample data from the paper (for demonstration)
+        const sampleData = {
+            // Original scores matrix - matching Table 7 in the paper
+            originalScores: {
+                "Functionality": {
+                    "X1": [6.50, 5.30, 5.18, 6.50],
+                    "X2": [5.64, 5.68, 5.44, 5.68],
+                    "X3": [5.40, 5.66, 5.16, 5.66],
+                    "X4": [5.48, 5.44, 5.70, 5.70]
+                },
+                "Privacy": {
+                    "X5": [5.88, 5.62, 5.48, 5.88],
+                    "X6": [5.80, 5.54, 5.36, 5.80],
+                    "X7": [5.58, 5.94, 5.58, 5.94],
+                    "X8": [5.46, 5.30, 5.78, 5.78]
+                },
+                "Human-friendly": {
+                    "X9": [5.78, 5.38, 5.96, 5.96],
+                    "X10": [5.36, 5.52, 5.90, 5.90],
+                    "X11": [5.80, 5.74, 5.70, 5.80],
+                    "X12": [5.60, 5.48, 5.62, 5.62]
+                },
+                "Environmental Adaptability": {
+                    "X13": [5.62, 5.64, 5.50, 5.64],
+                    "X14": [5.44, 5.66, 5.68, 5.68],
+                    "X15": [5.64, 5.48, 5.22, 5.64],
+                    "X16": [6.06, 5.92, 5.36, 6.06]
+                }
+            },
+
+            // Decision matrix - matching matrix below Figure 11 in paper
+            decisionMatrix: {
+                "B1": [
+                    [6.50, 5.30, 5.18],
+                    [5.64, 5.68, 5.44],
+                    [5.40, 5.66, 5.16],
+                    [5.48, 5.44, 5.70]
+                ],
+                "B2": [
+                    [5.88, 5.62, 5.48],
+                    [5.80, 5.54, 5.36],
+                    [5.58, 5.94, 5.58],
+                    [5.46, 5.30, 5.78]
+                ],
+                "B3": [
+                    [5.78, 5.38, 5.96],
+                    [5.36, 5.52, 5.90],
+                    [5.80, 5.74, 5.70],
+                    [5.60, 5.48, 5.62]
+                ],
+                "B4": [
+                    [5.62, 5.64, 5.50],
+                    [5.44, 5.66, 5.68],
+                    [5.64, 5.48, 5.22],
+                    [6.06, 5.92, 5.36]
+                ]
+            },
+
+            // Weighted normalized matrix - matching Figure 3 in paper
+            weightedMatrix: {
+                "D1": [
+                    [0.139, 0.115, 0.114],
+                    [0.021, 0.022, 0.021],
+                    [0.029, 0.031, 0.028],
+                    [0.074, 0.075, 0.079]
+                ],
+                "D2": [
+                    [0.026, 0.025, 0.025],
+                    [0.097, 0.095, 0.092],
+                    [0.106, 0.115, 0.109],
+                    [0.021, 0.021, 0.023]
+                ],
+                "D3": [
+                    [0.116, 0.110, 0.123],
+                    [0.025, 0.026, 0.028],
+                    [0.035, 0.035, 0.035],
+                    [0.074, 0.074, 0.076]
+                ],
+                "D4": [
+                    [0.110, 0.112, 0.110],
+                    [0.038, 0.040, 0.041],
+                    [0.040, 0.039, 0.038],
+                    [0.063, 0.063, 0.057]
+                ]
+            },
+
+            // Grey relational coefficients - matching bottom of Figure 3 in paper
+            greyRelationCoef: {
+                "ξ1": [
+                    [1.000, 0.342, 0.333],
+                    [0.926, 1.000, 0.926],
+                    [0.862, 1.000, 0.806],
+                    [0.714, 0.758, 1.000]
+                ],
+                "ξ2": [
+                    [1.000, 0.926, 0.926],
+                    [1.000, 0.862, 0.714],
+                    [0.581, 1.000, 0.676],
+                    [0.862, 0.862, 1.000]
+                ],
+                "ξ3": [
+                    [0.641, 0.490, 1.000],
+                    [0.806, 0.862, 1.000],
+                    [1.000, 1.000, 1.000],
+                    [0.862, 0.862, 1.000]
+                ],
+                "ξ4": [
+                    [0.862, 1.000, 0.862],
+                    [0.806, 0.926, 1.000],
+                    [1.000, 0.926, 0.862],
+                    [1.000, 1.000, 0.676]
+                ]
+            },
+
+            // TOPSIS distances - matching Figure 4 in paper
+            topsisDistances: {
+                "d+": [
+                    [0.326, 0.669, 0.441, 0.295],
+                    [0.701, 0.212, 0.209, 0.444],
+                    [0.699, 0.286, 0.438, 0.168]
+                ],
+                "d-": [
+                    [0.431, 0.151, 0.238, 0.252],
+                    [0.546, 0.056, 0.105, 0.178],
+                    [0.000, 0.563, 0.378, 0.194]
+                ]
+            },
+
+            // Closeness degrees - matching bottom of Figure 4
+            closeness: {
+                "U1": [0.597, 0.260, 0.401, 0.672],
+                "U2": [0.783, 0.093, 0.680, 0.233],
+                "U3": [0.339, 1.000, 0.276, 0.290]
+            },
+
+            // Standard weights - matching A vector in Figure 4
+            standardWeights: [0.47236, 0.21743, 0.22789, 0.08233],
+
+            // Final results - matching Figure 6
+            finalResults: [0.48524037, 0.56422696, 0.46433338]
+        };
+    </script>
+
+    <script src="{{ url_for('static', filename='js/detailed-results.js') }}"></script>
+</body>
+</html>

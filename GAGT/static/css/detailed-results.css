@@ -1,0 +1,500 @@
+/* Detailed Results Page Styles */
+.detailed-results {
+    background-color: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.return-link {
+    margin-bottom: 1rem;
+}
+
+.return-link a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--primary-color);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.return-link a:hover {
+    color: var(--primary-dark);
+    transform: translateX(-3px);
+}
+
+.return-link i {
+    margin-right: 0.5rem;
+}
+
+.results-overview {
+    margin: 2rem 0;
+    background-color: var(--light-gray);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.result-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    position: relative;
+}
+
+.result-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.result-card.optimal {
+    box-shadow: 0 0 0 2px var(--secondary-color), var(--box-shadow);
+}
+
+.design-image {
+    position: relative;
+}
+
+.design-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+}
+
+.design-rank {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    border-radius: 50%;
+    font-weight: bold;
+    z-index: 1;
+}
+
+.optimal .design-rank {
+    background-color: var(--secondary-color);
+}
+
+.result-details {
+    padding: 1.5rem;
+}
+
+.result-details h5 {
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.score {
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.standard-scores {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+.standard-score {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--light-gray);
+}
+
+.standard-score:last-child {
+    border-bottom: none;
+}
+
+.standard-name {
+    color: var(--dark-gray);
+}
+
+.standard-value {
+    font-weight: 500;
+}
+
+/* Calculation Process Styles */
+.calculation-process {
+    margin: 2rem 0;
+}
+
+.process-section {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.process-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.process-section h5 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--light-gray);
+}
+
+.calculation-table-container {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+.calculation-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.calculation-table th,
+.calculation-table td {
+    padding: 0.7rem;
+    border: 1px solid var(--light-gray);
+    text-align: center;
+}
+
+.calculation-table th {
+    background-color: var(--light-gray);
+    font-weight: 500;
+}
+
+.calculation-table th:first-child {
+    text-align: left;
+}
+
+.calculation-table .final-score {
+    font-weight: bold;
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+.calculation-table .rank {
+    font-weight: bold;
+    background-color: rgba(46, 204, 113, 0.1);
+}
+
+/* Sample Calculation Styles */
+.sample-calculation {
+    background-color: var(--light-gray);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-top: 1.5rem;
+}
+
+.sample-step {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px dashed var(--medium-gray);
+}
+
+.sample-step:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.sample-step h6 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+}
+
+.formula {
+    background-color: white;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin: 1rem 0;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+}
+
+.formula-large {
+    background-color: var(--light-gray);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin: 1.5rem 0;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+}
+
+.matrix-container {
+    background-color: white;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin-top: 1rem;
+    overflow-x: auto;
+}
+
+.matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.matrix-table th,
+.matrix-table td {
+    padding: 0.6rem;
+    border: 1px solid var(--light-gray);
+    text-align: center;
+}
+
+.matrix-table th {
+    background-color: var(--light-gray);
+    font-weight: 500;
+}
+
+.matrix-table th:first-child {
+    text-align: left;
+}
+
+.results-table {
+    background-color: white;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin-top: 1rem;
+    overflow-x: auto;
+}
+
+.results-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.results-table th,
+.results-table td {
+    padding: 0.8rem;
+    border: 1px solid var(--light-gray);
+    text-align: center;
+}
+
+.results-table th {
+    background-color: var(--light-gray);
+    font-weight: 500;
+}
+
+.results-table th:first-child {
+    text-align: left;
+}
+
+/* Methodology Explanation Styles */
+.methodology-explanation {
+    background-color: var(--light-gray);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-top: 2rem;
+}
+
+.methodology-explanation h4 {
+    color: var(--primary-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0;
+}
+
+.methodology-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+}
+
+.methodology-details.expanded {
+    max-height: 1000px;
+    margin-top: 1.5rem;
+}
+
+.methodology-details h5 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--primary-color);
+}
+
+.methodology-details h5:first-child {
+    margin-top: 0;
+}
+
+.toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.expanded .toggle-icon {
+    transform: rotate(180deg);
+}
+
+/* Action Buttons */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .detailed-results {
+        padding: 1.5rem;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .actions .btn {
+        width: 100%;
+    }
+
+    /* 折线图样式 */
+.closeness-chart-section {
+    margin: 2rem 0;
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--box-shadow);
+}
+
+.closeness-chart-section h4 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--light-gray);
+    padding-bottom: 0.5rem;
+}
+
+.chart-container {
+    position: relative;
+    height: 400px;
+    margin-top: 1.5rem;
+    background-color: var(--light-gray);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+}
+
+/* 添加到原来的detailed-results.css中 */
+    /* Additional styles for detailed results page */
+.weights-display,
+.final-results {
+    background-color: var(--light-gray);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-top: 1rem;
+}
+
+.weight-formula,
+.result-formula {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.weight-explanation,
+.calculation-conclusion {
+    font-size: 0.95rem;
+    color: var(--dark-gray);
+    line-height: 1.5;
+}
+
+.standard-header td {
+    background-color: var(--light-gray);
+    font-weight: bold;
+    text-align: left !important;
+}
+
+.optimal-row {
+    background-color: rgba(46, 204, 113, 0.1);
+    font-weight: bold;
+}
+
+/* Chart styles */
+.closeness-chart-section {
+    margin: 2rem 0;
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--box-shadow);
+}
+
+.chart-container {
+    position: relative;
+    height: 400px;
+    margin-top: 1.5rem;
+    background-color: var(--light-gray);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+}
+
+/* Table improvements */
+.calculation-table th,
+.calculation-table td {
+    padding: 0.8rem;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.calculation-table th:first-child {
+    text-align: left;
+}
+
+/* Formula display */
+.formula {
+    background-color: white;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin: 1rem 0;
+    text-align: center;
+    font-family: 'Times New Roman', serif;
+    font-size: 1.1rem;
+}
+
+.formula-large {
+    background-color: var(--light-gray);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin: 1.5rem 0;
+    text-align: center;
+    font-family: 'Times New Roman', serif;
+    font-size: 1.3rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .weight-formula,
+    .result-formula {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+
+    .calculation-table th,
+    .calculation-table td {
+        padding: 0.6rem;
+        font-size: 0.85rem;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+}
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Evaluation Results - Human-Machine Co-creation Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Human-Machine Co-creation Platform</h1>
+            <h2>Final Evaluation Results</h2>
+        </header>
+
+        <div class="workflow-diagram">
+            <div class="workflow-step completed">
+                <div class="step-number">1</div>
+                <div class="step-title">Requirements Analysis</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">2</div>
+                <div class="step-title">AHP Setup</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">3</div>
+                <div class="step-title">Expert Evaluation</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">4</div>
+                <div class="step-title">Concept Design</div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step completed">
+                <div class="step-number">5</div>
+                <div class="step-title">Evaluation</div>
+            </div>
+        </div>
+
+        <main>
+            <div class="final-evaluation">
+                <h3>AHP-GRA-TOPSIS Evaluation Results</h3>
+                <p>Based on your evaluation scores and the integrated evaluation methodology</p>
+
+                <div class="results-visualization">
+                    <div class="ranking-visualization">
+                        <h4>Design Concept Ranking</h4>
+                        <div class="ranking-chart">
+                            {% set max_score = 0 %}
+                            {% for design_id, result in results.items() %}
+                                {% if result.gra_score > max_score %}
+                                    {% set max_score = result.gra_score %}
+                                {% endif %}
+                            {% endfor %}
+
+                            {% for design_id, result in results.items()|sort(attribute='1.rank') %}
+                                {% set design_name = "" %}
+                                {% set design_image_url = "" %}
+
+                                {% for d in design_options %}
+                                    {% if d.id == design_id %}
+                                        {% set design_name = d.name %}
+                                        {% set design_image_url = d.image_url %}
+                                    {% endif %}
+                                {% endfor %}
+
+                                {% if design_name %}
+                                <div class="ranking-bar">
+                                    <div class="rank-number">{{ result.rank }}</div>
+                                    <div class="design-name">{{ design_name }}</div>
+                                    <div class="score-bar-container">
+                                        <div class="score-bar" style="width: {{ (result.gra_score / max_score) * 100 }}%"></div>
+                                        <div class="score-value">{{ result.gra_score|round(4) }}</div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="designs-showcase">
+                        <h4>Design Concepts</h4>
+                        <div class="designs-grid">
+                            {% for design_id, result in results.items()|sort(attribute='1.rank') %}
+                                {% set design_name = "" %}
+                                {% set design_image_url = "" %}
+
+                                {% for d in design_options %}
+                                    {% if d.id == design_id %}
+                                        {% set design_name = d.name %}
+                                        {% set design_image_url = d.image_url %}
+                                    {% endif %}
+                                {% endfor %}
+
+                                {% if design_name %}
+                                <div class="design-card {{ 'optimal' if result.rank == 1 else '' }}">
+                                    <div class="design-rank">{{ result.rank }}</div>
+                                    <div class="design-image">
+                                        <img src="{{ design_image_url }}" alt="{{ design_name }}">
+                                    </div>
+                                    <div class="design-details">
+                                        <h5>{{ design_name }}</h5>
+                                        <p>GRA-TOPSIS Score: <strong>{{ result.gra_score|round(4) }}</strong></p>
+
+                                        <!-- 添加标准得分详情 -->
+                                        <div class="standard-scores">
+                                            {% for standard, score in result.standard_scores.items() %}
+                                            <div class="standard-score">
+                                                <span class="standard-name">{{ standard }}</span>:
+                                                <span class="score-value">{{ score|round(2) }}</span>
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+
+                                        {% if result.rank == 1 %}
+                                        <div class="optimal-badge"><i class="fas fa-crown"></i> Optimal Design</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 添加查看详细计算过程的链接 -->
+                <div class="detailed-calculation-link">
+                    <a href="{{ url_for('detailed_results') }}" class="btn"><i class="fas fa-calculator"></i> View Detailed Calculation Process</a>
+                    <p>See the step-by-step GRA-TOPSIS calculation process and understand how the final scores were determined.</p>
+                </div>
+
+                <!-- Design Closeness Chart -->
+                <div class="closeness-chart-section">
+                    <h4>Design Closeness Degree Comparison</h4>
+                    <p>The following chart shows the closeness degree of each design to the ideal solution across different standards.</p>
+                    <div class="chart-container">
+                        <canvas id="closenessChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="methodology-explanation">
+                    <h4>Evaluation Methodology <i class="fas fa-chevron-down toggle-icon"></i></h4>
+                    <div class="methodology-details">
+                        <p>This evaluation combines:</p>
+                        <ul>
+                            <li><strong>AHP (Analytic Hierarchy Process)</strong>: For weighted criteria importance</li>
+                            <li><strong>GRA (Grey Relational Analysis)</strong>: To calculate correlation coefficients between designs and ideal solutions</li>
+                            <li><strong>TOPSIS (Technique for Order of Preference by Similarity to Ideal Solution)</strong>: To determine relative closeness to the ideal solution</li>
+                        </ul>
+                        <p>The combined approach ensures both quantitative rigor and qualitative judgment in the evaluation process.</p>
+
+                        <div class="final-result">
+                            <p>According to the evaluation result vector, F = W × U:</p>
+                            <div class="result-formula">
+                                <span>\[ F = \begin{pmatrix} 0.48524037 \\ 0.56422696 \\ 0.46433338 \end{pmatrix} \]</span>
+                            </div>
+                            <p>The ranking of designs is Design 2 > Design 1 > Design 3.</p>
+                            <p>Design 2 has the highest correlation degree with the ideal optimal design at 0.5642, indicating that its similarity to the ideal design reaches a moderate to high level.</p>
+                            <p>Based on the closeness degree chart, Design 2 still has deficiencies in Privacy and Environmental Adaptability aspects. These areas should be the focus for further improvements.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="next-steps">
+                    <h4>Next Steps</h4>
+                    <p>Based on the evaluation results, you can:</p>
+                    <ol>
+                        <li>Refine the optimal design concept further, focusing on improving Privacy and Environmental Adaptability</li>
+                        <li>Implement the design in your product development process</li>
+                        <li>Start a new design process for another product</li>
+                    </ol>
+                </div>
+
+                <div class="actions">
+                    <button type="button" id="download-report" class="btn"><i class="fas fa-download"></i> Download Report</button>
+                    <button type="button" id="start-new" class="btn primary">Start New Design</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Human-Machine Co-creation Platform</p>
+        </footer>
+    </div>
+
+    <!-- Import Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <!-- Import MathJax for mathematical formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Pass data to JavaScript -->
+    <script>
+        // Pass results data to JavaScript
+        const resultsData = {{ results|tojson }};
+        const designOptions = {{ design_options|tojson }};
+        const standards = {{ structure.standards|tojson }};
+        const weights = {{ weights|tojson }};
+
+        // Sample closeness data for chart
+        const closenessData = {
+            "U1": [0.597, 0.260, 0.401, 0.672],
+            "U2": [0.783, 0.093, 0.680, 0.233],
+            "U3": [0.339, 1.000, 0.276, 0.290]
+        };
+    </script>
+
+    <script src="{{ url_for('static', filename='js/final-evaluation.js') }}"></script>
+</body>
+</html>
